@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+
+
+
+  
+
+
+<html class="theme-next pisces use-motion" lang="zh-Hans">
+<head>
+  <meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<meta name="theme-color" content="#222">
+
+
+
+
+
+
+
+
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <link href="/lib/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css" />
+
+
+
+
+  
+  
+  
+  
+
+  
+    
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+    
+    <link href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext" rel="stylesheet" type="text/css">
+  
+
+
+
+
+
+
+<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
+
+<link href="/css/main.css?v=5.1.2" rel="stylesheet" type="text/css" />
+
+
+  <meta name="keywords" content="ComfyUI,图生视频,Wan," />
+
+
+
+
+
+  <link rel="alternate" href="/atom.xml" title="初见" type="application/atom+xml" />
+
+
+
+
+  <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico?v=5.1.2" />
+
+
+
+
+
+
+<meta name="description" content="图生图解决了「这一镜长什么样」，图生视频解决的是「接下来几秒怎么动」。沿用前两篇的橘猫练习，我会先确定猫在书店窗边的静态分镜，再让它缓缓转头望向窗外。这条镜头只需要一个小动作，就能接上后面的窗外街景。 这里有个实际踩过的坑：无限画布之前配置的 Wan 2.1 1.3B 是文生视频（T2V）。即使网页有上传参考图的入口，只要工作流没有把图片接到视频模型，它就只会根据提示词生成。要让选好的角色图成为起">
+<meta name="keywords" content="ComfyUI,图生视频,Wan">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ComfyUI 本地实战（三）｜图生视频与首帧工作流">
+<meta property="og:url" content="https://xuaninitial.com/2026/12/04/comfyui-image-to-video/index.html">
+<meta property="og:site_name" content="初见">
+<meta property="og:description" content="图生图解决了「这一镜长什么样」，图生视频解决的是「接下来几秒怎么动」。沿用前两篇的橘猫练习，我会先确定猫在书店窗边的静态分镜，再让它缓缓转头望向窗外。这条镜头只需要一个小动作，就能接上后面的窗外街景。 这里有个实际踩过的坑：无限画布之前配置的 Wan 2.1 1.3B 是文生视频（T2V）。即使网页有上传参考图的入口，只要工作流没有把图片接到视频模型，它就只会根据提示词生成。要让选好的角色图成为起">
+<meta property="og:locale" content="zh-Hans">
+<meta property="og:image" content="https://xuaninitial.com/2026/12/04/comfyui-image-to-video/bookshop-first-frame.png">
+<meta property="og:image" content="https://xuaninitial.com/2026/12/04/comfyui-image-to-video/wan22-image-to-video-workflow.png">
+<meta property="og:updated_time" content="2026-12-04T06:05:18.466Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ComfyUI 本地实战（三）｜图生视频与首帧工作流">
+<meta name="twitter:description" content="图生图解决了「这一镜长什么样」，图生视频解决的是「接下来几秒怎么动」。沿用前两篇的橘猫练习，我会先确定猫在书店窗边的静态分镜，再让它缓缓转头望向窗外。这条镜头只需要一个小动作，就能接上后面的窗外街景。 这里有个实际踩过的坑：无限画布之前配置的 Wan 2.1 1.3B 是文生视频（T2V）。即使网页有上传参考图的入口，只要工作流没有把图片接到视频模型，它就只会根据提示词生成。要让选好的角色图成为起">
+<meta name="twitter:image" content="https://xuaninitial.com/2026/12/04/comfyui-image-to-video/bookshop-first-frame.png">
+
+
+
+<script type="text/javascript" id="hexo.configurations">
+  var NexT = window.NexT || {};
+  var CONFIG = {
+    root: '/',
+    scheme: 'Pisces',
+    version: '5.1.2',
+    sidebar: {"position":"left","display":"post","offset":12,"offset_float":12,"b2t":false,"scrollpercent":false,"onmobile":false},
+    fancybox: true,
+    tabs: true,
+    motion: {"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn"}},
+    duoshuo: {
+      userId: '0',
+      author: '博主'
+    },
+    algolia: {
+      applicationID: '',
+      apiKey: '',
+      indexName: '',
+      hits: {"per_page":10},
+      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
+    }
+  };
+</script>
+
+
+
+  <link rel="canonical" href="https://xuaninitial.com/2026/12/04/comfyui-image-to-video/"/>
+
+
+
+
+
+  <title>ComfyUI 本地实战（三）｜图生视频与首帧工作流 | 初见</title>
+  
+
+
+
+
+
+
+
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" lang="zh-Hans">
+
+  
+  
+    
+  
+
+  <div class="container sidebar-position-left page-post-detail">
+    <div class="headband"></div>
+
+    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-wrapper">
+  <div class="site-meta ">
+    
+
+    <div class="custom-logo-site-title">
+      <a href="/"  class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">初见</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+      
+        <p class="site-subtitle"></p>
+      
+  </div>
+
+  <div class="site-nav-toggle">
+    <button>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+    </button>
+  </div>
+</div>
+
+<nav class="site-nav">
+  
+
+  
+    <ul id="menu" class="menu">
+      
+        
+        <li class="menu-item menu-item-home">
+          <a href="/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
+            
+            首页
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-tags">
+          <a href="/tags/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />
+            
+            标签
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-categories">
+          <a href="/categories" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-question-circle"></i> <br />
+            
+            分类
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-archives">
+          <a href="/archives/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
+            
+            归档
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-about">
+          <a href="/about/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-user"></i> <br />
+            
+            关于
+          </a>
+        </li>
+      
+
+      
+    </ul>
+  
+
+  
+</nav>
+
+
+
+ </div>
+    </header>
+
+    <main id="main" class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          <div id="content" class="content">
+            
+
+  <div id="posts" class="posts-expand">
+    
+
+  
+
+  
+  
+  
+
+  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
+  
+  
+  
+  <div class="post-block">
+    <link itemprop="mainEntityOfPage" href="https://xuaninitial.com/2026/12/04/comfyui-image-to-video/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="name" content="xuanInitial">
+      <meta itemprop="description" content="">
+      <meta itemprop="image" content="/images/avatar.png">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="初见">
+    </span>
+
+    
+      <header class="post-header">
+
+        
+        
+          <h1 class="post-title" itemprop="name headline">ComfyUI 本地实战（三）｜图生视频与首帧工作流</h1>
+        
+
+        <div class="post-meta">
+          <span class="post-time">
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">发表于</span>
+              
+              <time title="创建于" itemprop="dateCreated datePublished" datetime="2026-12-04T09:10:00+08:00">
+                2026-12-04
+              </time>
+            
+
+            
+
+            
+          </span>
+
+          
+            <span class="post-category" >
+            
+              <span class="post-meta-divider">|</span>
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">分类于</span>
+              
+              
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/AI短剧/" itemprop="url" rel="index">
+                    <span itemprop="name">AI短剧</span>
+                  </a>
+                </span>
+
+                
+                
+              
+            </span>
+          
+
+          
+            
+              <span class="post-comments-count">
+                <span class="post-meta-divider">|</span>
+                <span class="post-meta-item-icon">
+                  <i class="fa fa-comment-o"></i>
+                </span>
+                <a href="/2026/12/04/comfyui-image-to-video/#comments" itemprop="discussionUrl">
+                  <span class="post-comments-count disqus-comment-count"
+                        data-disqus-identifier="2026/12/04/comfyui-image-to-video/" itemprop="commentCount"></span>
+                </a>
+              </span>
+            
+          
+
+          
+          
+
+          
+            <span class="post-meta-divider">|</span>
+            <span class="page-pv"><i class="fa fa-file-o"></i>
+            <span class="busuanzi-value" id="busuanzi_value_page_pv" ></span>
+            </span>
+          
+
+          
+
+          
+
+        </div>
+      </header>
+    
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+      
+
+      
+        <p>图生图解决了「这一镜长什么样」，图生视频解决的是「接下来几秒怎么动」。沿用前两篇的橘猫练习，我会先确定猫在书店窗边的静态分镜，再让它缓缓转头望向窗外。这条镜头只需要一个小动作，就能接上后面的窗外街景。</p>
+<p>这里有个实际踩过的坑：无限画布之前配置的 <strong>Wan 2.1 1.3B 是文生视频（T2V）</strong>。即使网页有上传参考图的入口，只要工作流没有把图片接到视频模型，它就只会根据提示词生成。要让选好的角色图成为起点，需要支持图像输入的模型和模板。下面的 <strong>Wan 2.2 TI2V 5B</strong> 接法来自官方 ComfyUI 模板，本机尚未实测。文末的 MP4 是已经生成的 Wan 2.1 文生视频。 <a href="https://github.com/Wan-Video/Wan2.1" target="_blank" rel="external">Wan 2.1 官方仓库</a> · <a href="https://docs.comfy.org/tutorials/video/wan/wan2_2" target="_blank" rel="external">Wan 2.2 ComfyUI 官方教程</a></p>
+<a id="more"></a>
+<h2 id="根据镜头目标选视频模式"><a href="#根据镜头目标选视频模式" class="headerlink" title="根据镜头目标选视频模式"></a>根据镜头目标选视频模式</h2><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>给模型什么</th>
+<th>适合什么镜头</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文生视频（T2V）</td>
+<td>场景和动作提示词</td>
+<td>不依赖指定人物长相的街景、空镜和过渡素材。</td>
+</tr>
+<tr>
+<td>图生视频（I2V）</td>
+<td>一张首帧图和动作提示词</td>
+<td>从已有分镜开始，让同一个角色或物体发生简单变化。</td>
+</tr>
+<tr>
+<td>首尾帧生成（FLF2V）</td>
+<td>起始图、结束图以及描述两者如何过渡的提示词</td>
+<td>起点和终点都已确定的变化，比如门从关到开。</td>
+</tr>
+</tbody>
+</table>
+<p>用这台 12GB 显存的电脑做角色镜头时，我会优先验证 <strong>一张图、一个动作、一个短片段</strong>。下面的书店橘猫可以用作首帧，可以看见猫的轮廓与窗边空间，画面也留出了转头的余地。它是上一阶段实际生成的静态图。 <a href="/2026/12/04/comfyui-image-to-image/" title="图生图实战">图生图实战</a></p>
+<img src="/2026/12/04/comfyui-image-to-video/bookshop-first-frame.png" alt="本机生成的书店橘猫图，可作为图生视频首帧" title="本机生成的书店橘猫图，可作为图生视频首帧">
+<h2 id="Wan-2-2-5B-的模型和模板怎么准备"><a href="#Wan-2-2-5B-的模型和模板怎么准备" class="headerlink" title="Wan 2.2 5B 的模型和模板怎么准备"></a>Wan 2.2 5B 的模型和模板怎么准备</h2><p>ComfyUI 的 5B 工作流可使用原生模型卸载，将部分数据临时移出显存。Wan 项目的 720P 命令行示例给出至少 24GB 显存的条件，两者采用的运行方式不同。对这台 12GB 显存的电脑，下面给出的低分辨率和短帧数是试跑起点，能否完成要看实际的显存和系统内存占用。 <a href="https://docs.comfy.org/tutorials/video/wan/wan2_2" target="_blank" rel="external">ComfyUI 的 5B 流程说明</a> · <a href="https://github.com/Wan-Video/Wan2.2" target="_blank" rel="external">Wan 2.2 项目说明</a></p>
+<table>
+<thead>
+<tr>
+<th>节点</th>
+<th>文件</th>
+<th>目录（相对 <code>ComfyUI/</code>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load Diffusion Model</td>
+<td><code>wan2.2_ti2v_5B_fp16.safetensors</code></td>
+<td><code>models/diffusion_models/</code></td>
+</tr>
+<tr>
+<td>Load CLIP</td>
+<td><code>umt5_xxl_fp8_e4m3fn_scaled.safetensors</code></td>
+<td><code>models/text_encoders/</code></td>
+</tr>
+<tr>
+<td>Load VAE</td>
+<td><code>wan2.2_vae.safetensors</code></td>
+<td><code>models/vae/</code></td>
+</tr>
+</tbody>
+</table>
+<p>现成的 Wan 2.1 流程已经用到表中的 UMT5 文本编码器，这个文件可以复用。按 ComfyUI 的 5B 模板，还需准备约 <strong>10 GB</strong> 的扩散模型和约 <strong>1.41 GB</strong> 的 Wan 2.2 VAE。加载 VAE 时要核对完整文件名，5B 模板需要的是 <code>wan2.2_vae.safetensors</code>。 <a href="https://huggingface.co/Comfy-Org/Wan-2.2/blob/main/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors" target="_blank" rel="external">5B 扩散模型文件</a> · <a href="https://huggingface.co/Comfy-Org/Wan-2.2/blob/main/split_files/vae/wan2.2_vae.safetensors" target="_blank" rel="external">Wan 2.2 VAE 文件</a></p>
+<h3 id="工作流图与官方模板"><a href="#工作流图与官方模板" class="headerlink" title="工作流图与官方模板"></a>工作流图与官方模板</h3><p>下面是 Wan 2.2 5B 官方模板在首帧节点启用后的接法。右上角的 <code>LoadImage</code> 提供首帧，采样与解码产出的连续图像再由 <code>CreateVideo</code> 按 24 FPS 合成。</p>
+<img src="/2026/12/04/comfyui-image-to-video/wan22-image-to-video-workflow.png" alt="Wan 2.2 5B 图生视频节点与首帧连线" title="Wan 2.2 5B 图生视频节点与首帧连线">
+<p>官方 JSON 导入后，<code>LoadImage</code> 默认处于旁路状态。用下文的步骤启用它并选择图片。 <a href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan2_2_5B_ti2v.json" target="_blank" rel="external">打开官方工作流 JSON（可下载）</a> · <a href="https://docs.comfy.org/tutorials/video/wan/wan2_2" target="_blank" rel="external">官方模板下载说明</a></p>
+<h3 id="在本地-ComfyUI-接上首帧"><a href="#在本地-ComfyUI-接上首帧" class="headerlink" title="在本地 ComfyUI 接上首帧"></a>在本地 ComfyUI 接上首帧</h3><ol>
+<li>在 ComfyUI 模板库里搜 <code>Wan2.2 5B</code>，或从官方教程下载对应的 JSON 工作流。打开后核对三个加载节点的文件。</li>
+<li>找到 <code>Load Image</code>，如果它处于旁路状态，选中后按 <code>Ctrl+B</code> 启用。上传分镜图，确认输出接到 <code>Wan22ImageToVideoLatent</code> 的 <code>start_image</code>。这根线决定首帧是否真正进入工作流。</li>
+<li>在 <code>Wan22ImageToVideoLatent</code> 把批量设为 <code>1</code>，试 <code>512 × 288</code>、<code>33</code> 帧，保留模板原有的采样设置。用方形首帧做横屏时，最好先裁成接近 16:9，确认耳朵、手或关键道具没有被切掉。</li>
+<li>保留模板 <code>Create Video</code> 的 <code>24 FPS</code>，33 帧约为 <strong>1.38 秒</strong>，适合检查流程和动作。能运行后再依次试 <code>49</code> 帧与 <code>73</code> 帧，对应约 2 秒和 3 秒。这里选的是 <code>4n + 1</code> 帧，用来匹配该节点的时间维度。每次只增大一项，方便定位问题。</li>
+<li>把下文的动作描述写入正向 <code>CLIP Text Encode</code>，点击运行，在 <code>Save Video</code> 查看输出。回放时同时检查开头、中间、末尾三处，看花纹、道具和背景几何是否稳定。 <a href="https://docs.comfy.org/tutorials/video/wan/wan2_2" target="_blank" rel="external">官方模板下载与操作步骤</a></li>
+</ol>
+<p>这里的时长按「总帧数 ÷ 播放帧率」计算。改变播放帧率会改变同一组帧的播放速度。要生成更多动作过程，需要调整工作流实际采样的帧数。首轮用最短的预览确认图和动作都能进入流程，再做正式片段。</p>
+<h2 id="动作提示词从画面已经有的东西写起"><a href="#动作提示词从画面已经有的东西写起" class="headerlink" title="动作提示词从画面已经有的东西写起"></a>动作提示词从画面已经有的东西写起</h2><p>首帧里已经有猫、书架和窗户，提示词只需交代猫接下来做什么，以及相机怎么跟。想把片段接到下一镜，动作结束处也值得写清楚。比如猫转头后停住，剪辑时就能在视线变化完成后切到窗外街景。</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div></pre></td><td class="code"><pre><div class="line">以输入图作为起始画面。橘色虎斑猫保持坐姿，先轻轻动一下右耳，</div><div class="line">随后缓慢把头转向画面右侧，停住并望着窗外。</div><div class="line">相机固定在原机位，保持原有构图和焦距。</div><div class="line">书架、窗框和窗外光线保持稳定。整段是连续的单一镜头。</div></pre></td></tr></table></figure>
+<p>这个例子同时有耳朵和头部的小动作，但只有一个主要目标：让观众读出「猫注意到了窗外」。如果结果里猫突然起身，可以先删掉耳朵动作，只留下转头，然后固定种子重跑。想测试推镜，就先用已经能稳定生成的角色动作，把「相机固定」单独换成「缓慢向前推进」。</p>
+<table>
+<thead>
+<tr>
+<th>回放时看到的问题</th>
+<th>调整方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>角色花纹或脸在后半段变了</td>
+<td>缩短片段，减少动作幅度。用同一张清晰首帧重新试。</td>
+</tr>
+<tr>
+<td>动作太小，看不出发生了什么</td>
+<td>给动作写清楚方向和结束位置，例如「转向画面右侧并停住」。</td>
+</tr>
+<tr>
+<td>场景抖动、窗框像在移动</td>
+<td>先用固定机位，简化背景运动，检查首帧与目标比例。</td>
+</tr>
+<tr>
+<td>运行时提示显存不足</td>
+<td>先用单个任务。缩短帧数后仍失败，再减少宽高，确认模板和模型对应。</td>
+</tr>
+<tr>
+<td>出片时长与网页上的选项不符</td>
+<td>检查视频节点实际的帧数和 FPS。有些定制流程使用固定参数。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="本机已跑通的-5-秒视频可以怎么用"><a href="#本机已跑通的-5-秒视频可以怎么用" class="headerlink" title="本机已跑通的 5 秒视频可以怎么用"></a>本机已跑通的 5 秒视频可以怎么用</h2><p>我之前用 Wan 2.1 T2V 1.3B 在同一台 4070 SUPER 上生成了 <strong>512 × 288、81 帧、约 16 FPS</strong> 的 MP4，实际时长约 5.06 秒。这是用文字提示生成的无声样片，适合做空镜和动作预演。当时在无限画布配置的也是这条 Wan 2.1 流程，输出由工作流里固定的尺寸、帧数和 FPS 决定。</p>
+<a href="/2026/12/04/comfyui-image-to-video/wan21-t2v-demo.mp4" title="查看本机生成的 5 秒文生视频样片">查看本机生成的 5 秒文生视频样片</a>
+<p>真正剪成短剧时，我会给主要镜头都留一张通过审核的静态分镜，每段只交代一个动作。比如先用书店远景交代场景，再切橘猫转头，再切窗外街景。这样每次只需要重做一个镜头，后面也能按配音节奏裁掉开头和结尾多余的停顿。 <a href="/2026/12/04/comfyui-text-to-image/" title="从文生图开始做分镜">从文生图开始做分镜</a></p>
+
+      
+    </div>
+    
+    
+    
+
+    
+
+    
+
+    
+
+    <footer class="post-footer">
+      
+        <div class="post-tags">
+          
+            <a href="/tags/ComfyUI/" rel="tag"># ComfyUI</a>
+          
+            <a href="/tags/图生视频/" rel="tag"># 图生视频</a>
+          
+            <a href="/tags/Wan/" rel="tag"># Wan</a>
+          
+        </div>
+      
+
+      
+      
+      
+
+      
+        <div class="post-nav">
+          <div class="post-nav-next post-nav-item">
+            
+              <a href="/2026/12/04/comfyui-image-to-image/" rel="next" title="ComfyUI 本地实战（二）｜图生图、ControlNet 与局部修改">
+                <i class="fa fa-chevron-left"></i> ComfyUI 本地实战（二）｜图生图、ControlNet 与局部修改
+              </a>
+            
+          </div>
+
+          <span class="post-nav-divider"></span>
+
+          <div class="post-nav-prev post-nav-item">
+            
+          </div>
+        </div>
+      
+
+      
+      
+    </footer>
+  </div>
+  
+  
+  
+  </article>
+
+
+
+    <div class="post-spread">
+      
+    </div>
+  </div>
+
+
+          </div>
+          
+
+
+          
+  <div class="comments" id="comments">
+    
+      <div id="disqus_thread">
+        <noscript>
+          Please enable JavaScript to view the
+          <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
+        </noscript>
+      </div>
+    
+  </div>
+
+
+        </div>
+        
+          
+  
+  <div class="sidebar-toggle">
+    <div class="sidebar-toggle-line-wrap">
+      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
+    </div>
+  </div>
+
+  <aside id="sidebar" class="sidebar">
+    
+    <div class="sidebar-inner">
+
+      
+
+      
+        <ul class="sidebar-nav motion-element">
+          <li class="sidebar-nav-toc sidebar-nav-active" data-target="post-toc-wrap" >
+            文章目录
+          </li>
+          <li class="sidebar-nav-overview" data-target="site-overview">
+            站点概览
+          </li>
+        </ul>
+      
+
+      <section class="site-overview sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+          
+            <img class="site-author-image" itemprop="image"
+              src="/images/avatar.png"
+              alt="xuanInitial" />
+          
+            <p class="site-author-name" itemprop="name">xuanInitial</p>
+            <p class="site-description motion-element" itemprop="description">自己选择的路，跪着也要走下去......</p>
+        </div>
+
+        <nav class="site-state motion-element">
+
+          
+            <div class="site-state-item site-state-posts">
+            
+              <a href="/archives/">
+            
+                <span class="site-state-item-count">32</span>
+                <span class="site-state-item-name">日志</span>
+              </a>
+            </div>
+          
+
+          
+            
+            
+            <div class="site-state-item site-state-categories">
+              <a href="/categories/index.html">
+                <span class="site-state-item-count">8</span>
+                <span class="site-state-item-name">分类</span>
+              </a>
+            </div>
+          
+
+          
+            
+            
+            <div class="site-state-item site-state-tags">
+              <a href="/tags/index.html">
+                <span class="site-state-item-count">15</span>
+                <span class="site-state-item-name">标签</span>
+              </a>
+            </div>
+          
+
+        </nav>
+
+        
+          <div class="feed-link motion-element">
+            <a href="/atom.xml" rel="alternate">
+              <i class="fa fa-rss"></i>
+              RSS
+            </a>
+          </div>
+        
+
+        <div class="links-of-author motion-element">
+          
+            
+              <span class="links-of-author-item">
+                <a href="https://github.com/xuanInitial" target="_blank" title="GitHub">
+                  
+                    <i class="fa fa-fw fa-github"></i></a>
+              </span>
+            
+              <span class="links-of-author-item">
+                <a href="mailto:xuanInitial@gmail.com" target="_blank" title="E-Mail">
+                  
+                    <i class="fa fa-fw fa-envelope"></i></a>
+              </span>
+            
+              <span class="links-of-author-item">
+                <a href="http://www.cnblogs.com/xuaninitial" target="_blank" title="博客园">
+                  
+                    <i class="fa fa-fw fa-skype"></i></a>
+              </span>
+            
+          
+        </div>
+
+        
+        
+
+        
+        
+          <div class="links-of-blogroll motion-element links-of-blogroll-inline">
+            <div class="links-of-blogroll-title">
+              <i class="fa  fa-fw fa-globe"></i>
+              Links
+            </div>
+            <ul class="links-of-blogroll-list">
+              
+                <li class="links-of-blogroll-item">
+                  <a href="http://mayuyu.io/" title="Zhang" target="_blank">Zhang</a>
+                </li>
+              
+                <li class="links-of-blogroll-item">
+                  <a href="http://www.alonemonkey.com/" title="Alonemonkey" target="_blank">Alonemonkey</a>
+                </li>
+              
+                <li class="links-of-blogroll-item">
+                  <a href="http://www.desgard.com/" title="GUA" target="_blank">GUA</a>
+                </li>
+              
+                <li class="links-of-blogroll-item">
+                  <a href="http://satanwoo.github.io/" title="五子棋" target="_blank">五子棋</a>
+                </li>
+              
+                <li class="links-of-blogroll-item">
+                  <a href="https://halfrost.com/" title="冰霜" target="_blank">冰霜</a>
+                </li>
+              
+                <li class="links-of-blogroll-item">
+                  <a href="https://everettjf.github.io/" title="everettjf" target="_blank">everettjf</a>
+                </li>
+              
+                <li class="links-of-blogroll-item">
+                  <a href="http://yulingtianxia.com/" title="玉令天下" target="_blank">玉令天下</a>
+                </li>
+              
+            </ul>
+          </div>
+        
+
+        
+
+
+      </section>
+
+      
+      <!--noindex-->
+        <section class="post-toc-wrap motion-element sidebar-panel sidebar-panel-active">
+          <div class="post-toc">
+
+            
+              
+            
+
+            
+              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#根据镜头目标选视频模式"><span class="nav-number">1.</span> <span class="nav-text">根据镜头目标选视频模式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Wan-2-2-5B-的模型和模板怎么准备"><span class="nav-number">2.</span> <span class="nav-text">Wan 2.2 5B 的模型和模板怎么准备</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#工作流图与官方模板"><span class="nav-number">2.1.</span> <span class="nav-text">工作流图与官方模板</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#在本地-ComfyUI-接上首帧"><span class="nav-number">2.2.</span> <span class="nav-text">在本地 ComfyUI 接上首帧</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#动作提示词从画面已经有的东西写起"><span class="nav-number">3.</span> <span class="nav-text">动作提示词从画面已经有的东西写起</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#本机已跑通的-5-秒视频可以怎么用"><span class="nav-number">4.</span> <span class="nav-text">本机已跑通的 5 秒视频可以怎么用</span></a></li></ol></div>
+            
+
+          </div>
+        </section>
+      <!--/noindex-->
+      
+
+      
+
+    </div>
+  </aside>
+
+
+        
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="footer-inner">
+        <div class="copyright" >
+  
+  &copy;  2017 &mdash; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">xuanInitial</span>
+
+  
+</div>
+
+
+  <div class="powered-by">由 <a class="theme-link" href="https://hexo.io">Hexo</a> 强力驱动</div>
+
+  <span class="post-meta-divider">|</span>
+
+  <div class="theme-info">主题 &mdash; <a class="theme-link" href="https://github.com/iissnan/hexo-theme-next">NexT.Pisces</a> v5.1.2</div>
+
+
+        
+<div class="busuanzi-count">
+  <script async src="https://dn-lbstatics.qbox.me/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+  
+    <span class="site-uv">
+      <i class="fa fa-user"></i>
+      <span class="busuanzi-value" id="busuanzi_value_site_uv"></span>
+      
+    </span>
+  
+
+  
+    <span class="site-pv">
+      <i class="fa fa-eye"></i>
+      <span class="busuanzi-value" id="busuanzi_value_site_pv"></span>
+      
+    </span>
+  
+</div>
+
+
+
+
+
+
+
+
+        
+      </div>
+    </footer>
+
+    
+      <div class="back-to-top">
+        <i class="fa fa-arrow-up"></i>
+        
+      </div>
+    
+
+  </div>
+
+  
+
+<script type="text/javascript">
+  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
+    window.Promise = null;
+  }
+</script>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+  
+  <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
+
+  
+  <script type="text/javascript" src="/lib/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
+
+  
+  <script type="text/javascript" src="/lib/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
+
+  
+  <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
+
+  
+  <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
+
+  
+  <script type="text/javascript" src="/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
+
+  
+  <script type="text/javascript" src="/lib/canvas-ribbon/canvas-ribbon.js"></script>
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/utils.js?v=5.1.2"></script>
+
+  <script type="text/javascript" src="/js/src/motion.js?v=5.1.2"></script>
+
+
+
+  
+  
+
+
+  <script type="text/javascript" src="/js/src/affix.js?v=5.1.2"></script>
+
+  <script type="text/javascript" src="/js/src/schemes/pisces.js?v=5.1.2"></script>
+
+
+
+  <script type="text/javascript" src="/js/src/scrollspy.js?v=5.1.2"></script>
+<script type="text/javascript" src="/js/src/post-details.js?v=5.1.2"></script>
+
+
+  
+  <script type="text/javascript" src="/js/src/scrollspy.js?v=5.1.2"></script>
+<script type="text/javascript" src="/js/src/post-details.js?v=5.1.2"></script>
+
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/bootstrap.js?v=5.1.2"></script>
+
+
+
+  
+
+
+  
+
+    
+      <script id="dsq-count-scr" src="https://xuaninitial.disqus.com/count.js" async></script>
+    
+
+    
+      <script type="text/javascript">
+        var disqus_config = function () {
+          this.page.url = 'https://xuaninitial.com/2026/12/04/comfyui-image-to-video/';
+          this.page.identifier = '2026/12/04/comfyui-image-to-video/';
+          this.page.title = 'ComfyUI 本地实战（三）｜图生视频与首帧工作流';
+        };
+        var d = document, s = d.createElement('script');
+        s.src = 'https://xuaninitial.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', '' + +new Date());
+        (d.head || d.body).appendChild(s);
+      </script>
+    
+
+  
+
+
+
+
+	
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+  
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [ ['$','$'], ["\\(","\\)"]  ],
+          processEscapes: true,
+          skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        }
+      });
+    </script>
+
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for (i=0; i < all.length; i += 1) {
+          all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+      });
+    </script>
+    <script type="text/javascript" src="//cdn.bootcss.com/mathjax/2.7.1/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  
+
+
+  
+
+  
+
+</body>
+</html>

@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+
+
+
+  
+
+
+<html class="theme-next pisces use-motion" lang="zh-Hans">
+<head>
+  <meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<meta name="theme-color" content="#222">
+
+
+
+
+
+
+
+
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <link href="/lib/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css" />
+
+
+
+
+  
+  
+  
+  
+
+  
+    
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+    
+    <link href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext" rel="stylesheet" type="text/css">
+  
+
+
+
+
+
+
+<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
+
+<link href="/css/main.css?v=5.1.2" rel="stylesheet" type="text/css" />
+
+
+  <meta name="keywords" content="ComfyUI,文生图,Z-Image-Turbo," />
+
+
+
+
+
+  <link rel="alternate" href="/atom.xml" title="初见" type="application/atom+xml" />
+
+
+
+
+  <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico?v=5.1.2" />
+
+
+
+
+
+
+<meta name="description" content="做 AI 短剧时，我会先把剧本里的一句话变成一张看得见的分镜。拿「橘猫在窗边等待」举例，一张图就能帮助我决定是用远景交代它所在的房间，还是用近景拍它望向窗外的神情。这个阶段最耗时间的是反复挑构图，所以我先把能快速出图的本地流程跑通，再去追求大图和复杂细节。 这篇记录的是 Windows、RTX 4070 SUPER 12GB 显存、32GB 内存上的做法。我用绘世启动器启动 ComfyUI，模型和">
+<meta name="keywords" content="ComfyUI,文生图,Z-Image-Turbo">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ComfyUI 本地实战（一）｜从提示词到第一张文生图">
+<meta property="og:url" content="https://xuaninitial.com/2026/12/04/comfyui-text-to-image/index.html">
+<meta property="og:site_name" content="初见">
+<meta property="og:description" content="做 AI 短剧时，我会先把剧本里的一句话变成一张看得见的分镜。拿「橘猫在窗边等待」举例，一张图就能帮助我决定是用远景交代它所在的房间，还是用近景拍它望向窗外的神情。这个阶段最耗时间的是反复挑构图，所以我先把能快速出图的本地流程跑通，再去追求大图和复杂细节。 这篇记录的是 Windows、RTX 4070 SUPER 12GB 显存、32GB 内存上的做法。我用绘世启动器启动 ComfyUI，模型和">
+<meta property="og:locale" content="zh-Hans">
+<meta property="og:image" content="https://xuaninitial.com/2026/12/04/comfyui-text-to-image/z-image-cat.png">
+<meta property="og:image" content="https://xuaninitial.com/2026/12/04/comfyui-text-to-image/z-image-turbo-workflow.png">
+<meta property="og:image" content="https://xuaninitial.com/2026/12/04/comfyui-text-to-image/qwen-cat.png">
+<meta property="og:updated_time" content="2026-12-04T06:06:57.332Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ComfyUI 本地实战（一）｜从提示词到第一张文生图">
+<meta name="twitter:description" content="做 AI 短剧时，我会先把剧本里的一句话变成一张看得见的分镜。拿「橘猫在窗边等待」举例，一张图就能帮助我决定是用远景交代它所在的房间，还是用近景拍它望向窗外的神情。这个阶段最耗时间的是反复挑构图，所以我先把能快速出图的本地流程跑通，再去追求大图和复杂细节。 这篇记录的是 Windows、RTX 4070 SUPER 12GB 显存、32GB 内存上的做法。我用绘世启动器启动 ComfyUI，模型和">
+<meta name="twitter:image" content="https://xuaninitial.com/2026/12/04/comfyui-text-to-image/z-image-cat.png">
+
+
+
+<script type="text/javascript" id="hexo.configurations">
+  var NexT = window.NexT || {};
+  var CONFIG = {
+    root: '/',
+    scheme: 'Pisces',
+    version: '5.1.2',
+    sidebar: {"position":"left","display":"post","offset":12,"offset_float":12,"b2t":false,"scrollpercent":false,"onmobile":false},
+    fancybox: true,
+    tabs: true,
+    motion: {"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn"}},
+    duoshuo: {
+      userId: '0',
+      author: '博主'
+    },
+    algolia: {
+      applicationID: '',
+      apiKey: '',
+      indexName: '',
+      hits: {"per_page":10},
+      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
+    }
+  };
+</script>
+
+
+
+  <link rel="canonical" href="https://xuaninitial.com/2026/12/04/comfyui-text-to-image/"/>
+
+
+
+
+
+  <title>ComfyUI 本地实战（一）｜从提示词到第一张文生图 | 初见</title>
+  
+
+
+
+
+
+
+
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" lang="zh-Hans">
+
+  
+  
+    
+  
+
+  <div class="container sidebar-position-left page-post-detail">
+    <div class="headband"></div>
+
+    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-wrapper">
+  <div class="site-meta ">
+    
+
+    <div class="custom-logo-site-title">
+      <a href="/"  class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">初见</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+      
+        <p class="site-subtitle"></p>
+      
+  </div>
+
+  <div class="site-nav-toggle">
+    <button>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+    </button>
+  </div>
+</div>
+
+<nav class="site-nav">
+  
+
+  
+    <ul id="menu" class="menu">
+      
+        
+        <li class="menu-item menu-item-home">
+          <a href="/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
+            
+            首页
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-tags">
+          <a href="/tags/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />
+            
+            标签
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-categories">
+          <a href="/categories" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-question-circle"></i> <br />
+            
+            分类
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-archives">
+          <a href="/archives/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
+            
+            归档
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-about">
+          <a href="/about/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-user"></i> <br />
+            
+            关于
+          </a>
+        </li>
+      
+
+      
+    </ul>
+  
+
+  
+</nav>
+
+
+
+ </div>
+    </header>
+
+    <main id="main" class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          <div id="content" class="content">
+            
+
+  <div id="posts" class="posts-expand">
+    
+
+  
+
+  
+  
+  
+
+  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
+  
+  
+  
+  <div class="post-block">
+    <link itemprop="mainEntityOfPage" href="https://xuaninitial.com/2026/12/04/comfyui-text-to-image/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="name" content="xuanInitial">
+      <meta itemprop="description" content="">
+      <meta itemprop="image" content="/images/avatar.png">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="初见">
+    </span>
+
+    
+      <header class="post-header">
+
+        
+        
+          <h1 class="post-title" itemprop="name headline">ComfyUI 本地实战（一）｜从提示词到第一张文生图</h1>
+        
+
+        <div class="post-meta">
+          <span class="post-time">
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">发表于</span>
+              
+              <time title="创建于" itemprop="dateCreated datePublished" datetime="2026-12-04T09:00:00+08:00">
+                2026-12-04
+              </time>
+            
+
+            
+
+            
+          </span>
+
+          
+            <span class="post-category" >
+            
+              <span class="post-meta-divider">|</span>
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">分类于</span>
+              
+              
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/AI短剧/" itemprop="url" rel="index">
+                    <span itemprop="name">AI短剧</span>
+                  </a>
+                </span>
+
+                
+                
+              
+            </span>
+          
+
+          
+            
+              <span class="post-comments-count">
+                <span class="post-meta-divider">|</span>
+                <span class="post-meta-item-icon">
+                  <i class="fa fa-comment-o"></i>
+                </span>
+                <a href="/2026/12/04/comfyui-text-to-image/#comments" itemprop="discussionUrl">
+                  <span class="post-comments-count disqus-comment-count"
+                        data-disqus-identifier="2026/12/04/comfyui-text-to-image/" itemprop="commentCount"></span>
+                </a>
+              </span>
+            
+          
+
+          
+          
+
+          
+            <span class="post-meta-divider">|</span>
+            <span class="page-pv"><i class="fa fa-file-o"></i>
+            <span class="busuanzi-value" id="busuanzi_value_page_pv" ></span>
+            </span>
+          
+
+          
+
+          
+
+        </div>
+      </header>
+    
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+      
+
+      
+        <p>做 AI 短剧时，我会先把剧本里的一句话变成一张看得见的分镜。拿「橘猫在窗边等待」举例，一张图就能帮助我决定是用远景交代它所在的房间，还是用近景拍它望向窗外的神情。这个阶段最耗时间的是反复挑构图，所以我先把能快速出图的本地流程跑通，再去追求大图和复杂细节。</p>
+<p>这篇记录的是 Windows、RTX 4070 SUPER 12GB 显存、32GB 内存上的做法。我用绘世启动器启动 ComfyUI，模型和输出都放在 D 盘。Z-Image-Turbo 负责试构图，Qwen-Image 2.1 的量化工作流作为第二个选项。下面的示例来自本机生成结果。</p>
+<a id="more"></a>
+<h2 id="从网页生成第一张图"><a href="#从网页生成第一张图" class="headerlink" title="从网页生成第一张图"></a>从网页生成第一张图</h2><ol>
+<li>在绘世启动器里点「一键启动」。浏览器能打开 <code>http://127.0.0.1:8188</code> 时，本机 ComfyUI 已经可以接收任务。</li>
+<li>打开无限画布的生图工作台。在配置里把 ComfyUI 渠道指向 <code>http://127.0.0.1:8188</code>，用「测试连接」确认网页能够访问本机。浏览器直连这一步需要 ComfyUI 允许该网页的来源，我的启动参数是 <code>--enable-cors-header https://canvas.imihoo.com</code>。 <a href="https://canvas.imihoo.com/image" target="_blank" rel="external">生图工作台</a> · <a href="https://github.com/ZhuYichuan/infinite-canvas/blob/main/docs/comfyui-channel.md" target="_blank" rel="external">无限画布渠道指南</a></li>
+<li>在工作台选择已配置的 <strong>Z-Image-Turbo</strong>，先用 <code>512 × 512</code>，生成张数设为 <code>1</code>。如果第一次用这个浏览器，先在「配置」中导入适配好的 JSON，或在工作流里选中本机已经安装的模型文件。写好提示词后点「开始生成」。</li>
+<li>看结果时先检查主体、机位和光线。如果主体已经对了，只把需要调整的那句话改掉，再生成第二张。</li>
+</ol>
+<p>我把网页里的自定义工作流配置导出成 JSON，以便切换到另一个浏览器时导入一次。同一浏览器的同一用户配置通常会保留网站设置，平时打开工作台前先启动 ComfyUI 即可。模型文件仍在本机 <code>ComfyUI/models/</code>，生成文件可以在 <code>ComfyUI/output/</code> 里找。</p>
+<p>如果网页打不开，直接在本地 ComfyUI 的模板库里找 <strong>Z-Image-Turbo</strong>，或从官方教程下载可视化工作流。选择模板要求的模型，或者在加载节点切换到下文已验证的量化组合，然后点「运行」。 <a href="https://docs.comfy.org/tutorials/image/z-image/z-image-turbo" target="_blank" rel="external">Z-Image-Turbo 官方模板与模型说明</a></p>
+<h2 id="一条能用的提示词要把画面说清楚"><a href="#一条能用的提示词要把画面说清楚" class="headerlink" title="一条能用的提示词要把画面说清楚"></a>一条能用的提示词要把画面说清楚</h2><p>我习惯按「主体与动作 → 场景 → 构图和机位 → 光线 → 画面质感」来写。比起给模型一串「高级、8K、电影感」，我更需要交代相机放在哪里、光从哪边来，以及这一镜要给后面的动作留出多少空间。</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div></pre></td><td class="code"><pre><div class="line">一只橘色虎斑猫坐在公寓的浅色窗台上，前爪并拢，视线略微偏向窗外。</div><div class="line">镜头与猫的视线齐平，中近景，猫位于画面左侧三分之一，右侧留出窗户和少量虚化的街景。</div><div class="line">清晨的自然光从右侧照进室内，照亮耳朵边缘和脸颊，室内保留柔和阴影。</div><div class="line">生活纪实摄影，暖灰色调，毛发纹理清晰，背景略微虚化。</div></pre></td></tr></table></figure>
+<img src="/2026/12/04/comfyui-text-to-image/z-image-cat.png" alt="Z-Image-Turbo 本机文生图示例" title="Z-Image-Turbo 本机文生图示例">
+<p>这是本机 Z-Image-Turbo 的 512 × 512 测试图。原始提示词是「一只橘猫坐在窗边，晨光照进房间，写实摄影，自然光，清晰毛发细节。」，种子为 <code>305260795692143</code>。上面的长提示词是后续的构图练习，可以单独用来试机位和留白。</p>
+<h3 id="把试图结果变成可复用的角色设定"><a href="#把试图结果变成可复用的角色设定" class="headerlink" title="把试图结果变成可复用的角色设定"></a>把试图结果变成可复用的角色设定</h3><p>短剧里，同一角色可能要出现在十几个镜头里。第一张图选定后，我会记下毛色或发型、服装、配饰、体型以及一两个容易辨认的特征，把这些描述保留到后续分镜中。做角色设定图时，先生成一张能看清五官和服装的正面参考，再用它做侧面、背面或表情变化。四格设定图可以作为提案，格与格之间的人物一致性还要单独检查。</p>
+<p>当两张图难以比较时，在可以设置 seed 的工作流里固定种子，只改一个变量。比如固定尺寸、模型、种子和采样设置，只改提示词里描述光线方向的那一句，把结果并排看。换模型、改尺寸或者同时改好几句，都会让这次比较失去清晰的基准。</p>
+<h2 id="在-ComfyUI-里认出对应节点"><a href="#在-ComfyUI-里认出对应节点" class="headerlink" title="在 ComfyUI 里认出对应节点"></a>在 ComfyUI 里认出对应节点</h2><p>空潜空间节点设定画布的宽高与批量，采样器从对应尺寸的随机噪声开始生成。文本编码器将提示词转成采样条件，VAE 将采样结果解码成像素，保存节点把像素写成图片。排查缺模型时，这个顺序能帮助我定位究竟是哪一类文件没加载。 <a href="https://docs.comfy.org/tutorials/basic/text-to-image" target="_blank" rel="external">ComfyUI 文生图基础教程</a></p>
+<table>
+<thead>
+<tr>
+<th>作用</th>
+<th>本机 Z-Image-Turbo 工作流选用的文件</th>
+<th>目录（相对 <code>ComfyUI/</code>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>扩散模型</td>
+<td><code>z_image_turbo_int8_convrot.safetensors</code></td>
+<td><code>models/diffusion_models/</code></td>
+</tr>
+<tr>
+<td>文本编码器</td>
+<td><code>qwen_3_4b_fp8_mixed.safetensors</code></td>
+<td><code>models/text_encoders/</code></td>
+</tr>
+<tr>
+<td>VAE</td>
+<td><code>ae.safetensors</code></td>
+<td><code>models/vae/</code></td>
+</tr>
+</tbody>
+</table>
+<p>这是已经跑通的量化组合。ComfyUI 官方 Z-Image-Turbo 模板列出的扩散模型和编码器文件名有差异，导入模板后应检查加载节点是否指向自己实际拥有的文件。本机工作流使用 <strong>8 步、CFG 1、<code>res_multistep</code>、<code>simple</code></strong>，我在试提示词时保留这套采样设置。 <a href="https://docs.comfy.org/tutorials/image/z-image/z-image-turbo" target="_blank" rel="external">Z-Image-Turbo 官方 ComfyUI 教程</a></p>
+<h3 id="工作流图与可视化-JSON"><a href="#工作流图与可视化-JSON" class="headerlink" title="工作流图与可视化 JSON"></a>工作流图与可视化 JSON</h3><p>下图展开了 Z-Image-Turbo 子图里的主要节点。提示词和模型分别进入采样器，空潜空间节点决定画幅，采样后的结果经 VAE 解码，再由 <code>SaveImage</code> 保存。</p>
+<img src="/2026/12/04/comfyui-text-to-image/z-image-turbo-workflow.png" alt="Z-Image-Turbo 文生图节点与连线" title="Z-Image-Turbo 文生图节点与连线">
+<p>下载并解压后，把其中的 JSON 拖进 ComfyUI 画布即可打开。它基于 ComfyUI 模板调整了本机模型、512 × 512 画幅、示例提示词与固定种子。双击子图卡片里的空白处，或点击子图编辑按钮，就能查看内部连线。 <a href="https://docs.comfy.org/interface/features/subgraph" target="_blank" rel="external">ComfyUI 子图说明</a></p>
+<a href="/2026/12/04/comfyui-text-to-image/z-image-turbo-workflow.zip" title="下载 Z-Image-Turbo 可视化工作流（ZIP 内含 JSON）">下载 Z-Image-Turbo 可视化工作流（ZIP 内含 JSON）</a>
+<h3 id="什么时候换成-Qwen-Image-2-1"><a href="#什么时候换成-Qwen-Image-2-1" class="headerlink" title="什么时候换成 Qwen-Image 2.1"></a>什么时候换成 Qwen-Image 2.1</h3><p>我在需要第二种表现方式或准备接着做指令编辑时，会试一下 Qwen-Image 2.1。本机跑通的是社区量化的 <code>qwen-image-2.1-UC-Q4_K_M.gguf</code> 扩散模型、<code>qwen3vl_8b_int8_convrot.safetensors</code> 文本编码器和 <code>qwen_image_2.1_vae_bf16.safetensors</code> VAE。GGUF 扩散模型由 <code>UnetLoaderGGUF</code> 加载，采样用 <strong>25 步、CFG 1、<code>euler</code>、<code>simple</code></strong>。文件占用和生成时的显存峰值是两回事，换成高分辨率后要重新观察实际负载。 <a href="https://docs.comfy.org/tutorials/image/qwen/qwen-image-2-1" target="_blank" rel="external">Qwen-Image 2.1 官方 ComfyUI 教程</a> · <a href="https://github.com/city96/ComfyUI-GGUF" target="_blank" rel="external">ComfyUI-GGUF 项目</a></p>
+<img src="/2026/12/04/comfyui-text-to-image/qwen-cat.png" alt="Qwen-Image 2.1 本机文生图示例" title="Qwen-Image 2.1 本机文生图示例">
+<p>这张 Qwen 图的主题是「橘猫在窗边读书」，种子为 <code>23017</code>，采用 512 × 512 的画幅。两个示例用了不同的提示词，因此适合看画风和构图思路，无法据此给模型画质排名。</p>
+<h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><table>
+<thead>
+<tr>
+<th>遇到的现象</th>
+<th>我会先检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工作流显示缺少模型</td>
+<td>看报错来自扩散模型、文本编码器还是 VAE，加对目录后再检查节点中选中的实际文件名。</td>
+</tr>
+<tr>
+<td><code>.gguf</code> 文件在普通加载器里找不到</td>
+<td>确认工作流用了 GGUF 加载节点，并在该节点的下拉列表中选择对应文件。</td>
+</tr>
+<tr>
+<td>生成构图偏了</td>
+<td>把横竖比例和主体在画面里的位置写在提示词前部，再核对工作台选的宽高。</td>
+</tr>
+<tr>
+<td>换尺寸后很慢或提示显存不足</td>
+<td>回到已验证的尺寸，单张运行。确认能完成后再逐级放大。</td>
+</tr>
+<tr>
+<td>网页突然找不到原来的模型</td>
+<td>先确认 ComfyUI 已启动，再检查是否换了浏览器用户配置或清除了该网站的数据。</td>
+</tr>
+</tbody>
+</table>
+<p>这一步完成后，我会保留选中的原图、提示词、种子、尺寸和模型名。下一篇用同一张橘猫图换背景、控制边缘，再单独修改一个区域。 <a href="/2026/12/04/comfyui-image-to-image/" title="图生图实战">图生图实战</a></p>
+
+      
+    </div>
+    
+    
+    
+
+    
+
+    
+
+    
+
+    <footer class="post-footer">
+      
+        <div class="post-tags">
+          
+            <a href="/tags/ComfyUI/" rel="tag"># ComfyUI</a>
+          
+            <a href="/tags/文生图/" rel="tag"># 文生图</a>
+          
+            <a href="/tags/Z-Image-Turbo/" rel="tag"># Z-Image-Turbo</a>
+          
+        </div>
+      
+
+      
+      
+      
+
+      
+        <div class="post-nav">
+          <div class="post-nav-next post-nav-item">
+            
+              <a href="/2021/06/08/最小堆、最大堆、堆排序/" rel="next" title="最小堆、最大堆、堆排序">
+                <i class="fa fa-chevron-left"></i> 最小堆、最大堆、堆排序
+              </a>
+            
+          </div>
+
+          <span class="post-nav-divider"></span>
+
+          <div class="post-nav-prev post-nav-item">
+            
+              <a href="/2026/12/04/comfyui-image-to-image/" rel="prev" title="ComfyUI 本地实战（二）｜图生图、ControlNet 与局部修改">
+                ComfyUI 本地实战（二）｜图生图、ControlNet 与局部修改 <i class="fa fa-chevron-right"></i>
+              </a>
+            
+          </div>
+        </div>
+      
+
+      
+      
+    </footer>
+  </div>
+  
+  
+  
+  </article>
+
+
+
+    <div class="post-spread">
+      
+    </div>
+  </div>
+
+
+          </div>
+          
+
+
+          
+  <div class="comments" id="comments">
+    
+      <div id="disqus_thread">
+        <noscript>
+          Please enable JavaScript to view the
+          <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
+        </noscript>
+      </div>
+    
+  </div>
+
+
+        </div>
+        
+          
+  
+  <div class="sidebar-toggle">
+    <div class="sidebar-toggle-line-wrap">
+      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
+    </div>
+  </div>
+
+  <aside id="sidebar" class="sidebar">
+    
+    <div class="sidebar-inner">
+
+      
+
+      
+        <ul class="sidebar-nav motion-element">
+          <li class="sidebar-nav-toc sidebar-nav-active" data-target="post-toc-wrap" >
+            文章目录
+          </li>
+          <li class="sidebar-nav-overview" data-target="site-overview">
+            站点概览
+          </li>
+        </ul>
+      
+
+      <section class="site-overview sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+          
+            <img class="site-author-image" itemprop="image"
+              src="/images/avatar.png"
+              alt="xuanInitial" />
+          
+            <p class="site-author-name" itemprop="name">xuanInitial</p>
+            <p class="site-description motion-element" itemprop="description">自己选择的路，跪着也要走下去......</p>
+        </div>
+
+        <nav class="site-state motion-element">
+
+          
+            <div class="site-state-item site-state-posts">
+            
+              <a href="/archives/">
+            
+                <span class="site-state-item-count">32</span>
+                <span class="site-state-item-name">日志</span>
+              </a>
+            </div>
+          
+
+          
+            
+            
+            <div class="site-state-item site-state-categories">
+              <a href="/categories/index.html">
+                <span class="site-state-item-count">8</span>
+                <span class="site-state-item-name">分类</span>
+              </a>
+            </div>
+          
+
+          
+            
+            
+            <div class="site-state-item site-state-tags">
+              <a href="/tags/index.html">
+                <span class="site-state-item-count">15</span>
+                <span class="site-state-item-name">标签</span>
+              </a>
+            </div>
+          
+
+        </nav>
+
+        
+          <div class="feed-link motion-element">
+            <a href="/atom.xml" rel="alternate">
+              <i class="fa fa-rss"></i>
+              RSS
+            </a>
+          </div>
+        
+
+        <div class="links-of-author motion-element">
+          
+            
+              <span class="links-of-author-item">
+                <a href="https://github.com/xuanInitial" target="_blank" title="GitHub">
+                  
+                    <i class="fa fa-fw fa-github"></i></a>
+              </span>
+            
+              <span class="links-of-author-item">
+                <a href="mailto:xuanInitial@gmail.com" target="_blank" title="E-Mail">
+                  
+                    <i class="fa fa-fw fa-envelope"></i></a>
+              </span>
+            
+              <span class="links-of-author-item">
+                <a href="http://www.cnblogs.com/xuaninitial" target="_blank" title="博客园">
+                  
+                    <i class="fa fa-fw fa-skype"></i></a>
+              </span>
+            
+          
+        </div>
+
+        
+        
+
+        
+        
+          <div class="links-of-blogroll motion-element links-of-blogroll-inline">
+            <div class="links-of-blogroll-title">
+              <i class="fa  fa-fw fa-globe"></i>
+              Links
+            </div>
+            <ul class="links-of-blogroll-list">
+              
+                <li class="links-of-blogroll-item">
+                  <a href="http://mayuyu.io/" title="Zhang" target="_blank">Zhang</a>
+                </li>
+              
+                <li class="links-of-blogroll-item">
+                  <a href="http://www.alonemonkey.com/" title="Alonemonkey" target="_blank">Alonemonkey</a>
+                </li>
+              
+                <li class="links-of-blogroll-item">
+                  <a href="http://www.desgard.com/" title="GUA" target="_blank">GUA</a>
+                </li>
+              
+                <li class="links-of-blogroll-item">
+                  <a href="http://satanwoo.github.io/" title="五子棋" target="_blank">五子棋</a>
+                </li>
+              
+                <li class="links-of-blogroll-item">
+                  <a href="https://halfrost.com/" title="冰霜" target="_blank">冰霜</a>
+                </li>
+              
+                <li class="links-of-blogroll-item">
+                  <a href="https://everettjf.github.io/" title="everettjf" target="_blank">everettjf</a>
+                </li>
+              
+                <li class="links-of-blogroll-item">
+                  <a href="http://yulingtianxia.com/" title="玉令天下" target="_blank">玉令天下</a>
+                </li>
+              
+            </ul>
+          </div>
+        
+
+        
+
+
+      </section>
+
+      
+      <!--noindex-->
+        <section class="post-toc-wrap motion-element sidebar-panel sidebar-panel-active">
+          <div class="post-toc">
+
+            
+              
+            
+
+            
+              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#从网页生成第一张图"><span class="nav-number">1.</span> <span class="nav-text">从网页生成第一张图</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#一条能用的提示词要把画面说清楚"><span class="nav-number">2.</span> <span class="nav-text">一条能用的提示词要把画面说清楚</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#把试图结果变成可复用的角色设定"><span class="nav-number">2.1.</span> <span class="nav-text">把试图结果变成可复用的角色设定</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#在-ComfyUI-里认出对应节点"><span class="nav-number">3.</span> <span class="nav-text">在 ComfyUI 里认出对应节点</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#工作流图与可视化-JSON"><span class="nav-number">3.1.</span> <span class="nav-text">工作流图与可视化 JSON</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#什么时候换成-Qwen-Image-2-1"><span class="nav-number">3.2.</span> <span class="nav-text">什么时候换成 Qwen-Image 2.1</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#常见问题"><span class="nav-number">4.</span> <span class="nav-text">常见问题</span></a></li></ol></div>
+            
+
+          </div>
+        </section>
+      <!--/noindex-->
+      
+
+      
+
+    </div>
+  </aside>
+
+
+        
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="footer-inner">
+        <div class="copyright" >
+  
+  &copy;  2017 &mdash; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">xuanInitial</span>
+
+  
+</div>
+
+
+  <div class="powered-by">由 <a class="theme-link" href="https://hexo.io">Hexo</a> 强力驱动</div>
+
+  <span class="post-meta-divider">|</span>
+
+  <div class="theme-info">主题 &mdash; <a class="theme-link" href="https://github.com/iissnan/hexo-theme-next">NexT.Pisces</a> v5.1.2</div>
+
+
+        
+<div class="busuanzi-count">
+  <script async src="https://dn-lbstatics.qbox.me/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+  
+    <span class="site-uv">
+      <i class="fa fa-user"></i>
+      <span class="busuanzi-value" id="busuanzi_value_site_uv"></span>
+      
+    </span>
+  
+
+  
+    <span class="site-pv">
+      <i class="fa fa-eye"></i>
+      <span class="busuanzi-value" id="busuanzi_value_site_pv"></span>
+      
+    </span>
+  
+</div>
+
+
+
+
+
+
+
+
+        
+      </div>
+    </footer>
+
+    
+      <div class="back-to-top">
+        <i class="fa fa-arrow-up"></i>
+        
+      </div>
+    
+
+  </div>
+
+  
+
+<script type="text/javascript">
+  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
+    window.Promise = null;
+  }
+</script>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+  
+  <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
+
+  
+  <script type="text/javascript" src="/lib/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
+
+  
+  <script type="text/javascript" src="/lib/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
+
+  
+  <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
+
+  
+  <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
+
+  
+  <script type="text/javascript" src="/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
+
+  
+  <script type="text/javascript" src="/lib/canvas-ribbon/canvas-ribbon.js"></script>
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/utils.js?v=5.1.2"></script>
+
+  <script type="text/javascript" src="/js/src/motion.js?v=5.1.2"></script>
+
+
+
+  
+  
+
+
+  <script type="text/javascript" src="/js/src/affix.js?v=5.1.2"></script>
+
+  <script type="text/javascript" src="/js/src/schemes/pisces.js?v=5.1.2"></script>
+
+
+
+  <script type="text/javascript" src="/js/src/scrollspy.js?v=5.1.2"></script>
+<script type="text/javascript" src="/js/src/post-details.js?v=5.1.2"></script>
+
+
+  
+  <script type="text/javascript" src="/js/src/scrollspy.js?v=5.1.2"></script>
+<script type="text/javascript" src="/js/src/post-details.js?v=5.1.2"></script>
+
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/bootstrap.js?v=5.1.2"></script>
+
+
+
+  
+
+
+  
+
+    
+      <script id="dsq-count-scr" src="https://xuaninitial.disqus.com/count.js" async></script>
+    
+
+    
+      <script type="text/javascript">
+        var disqus_config = function () {
+          this.page.url = 'https://xuaninitial.com/2026/12/04/comfyui-text-to-image/';
+          this.page.identifier = '2026/12/04/comfyui-text-to-image/';
+          this.page.title = 'ComfyUI 本地实战（一）｜从提示词到第一张文生图';
+        };
+        var d = document, s = d.createElement('script');
+        s.src = 'https://xuaninitial.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', '' + +new Date());
+        (d.head || d.body).appendChild(s);
+      </script>
+    
+
+  
+
+
+
+
+	
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+  
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [ ['$','$'], ["\\(","\\)"]  ],
+          processEscapes: true,
+          skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        }
+      });
+    </script>
+
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for (i=0; i < all.length; i += 1) {
+          all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+      });
+    </script>
+    <script type="text/javascript" src="//cdn.bootcss.com/mathjax/2.7.1/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  
+
+
+  
+
+  
+
+</body>
+</html>

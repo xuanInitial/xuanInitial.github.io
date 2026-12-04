@@ -101,11 +101,11 @@
 <meta name="keywords" content="Objective-C,Crash">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Crash问题总结与防护--NSNotification Crash">
-<meta property="og:url" content="http://xuaninitial.com/2018/07/23/Crash问题总结与防护-NSNotification-Crash/index.html">
+<meta property="og:url" content="https://xuaninitial.com/2018/07/23/Crash问题总结与防护-NSNotification-Crash/index.html">
 <meta property="og:site_name" content="初见">
 <meta property="og:description" content="产生原因 注册观察者后，没有在观察者dealloc时及时注销观察者，极有可能通知中心再发送通知时发送给僵尸对象而发生Crash。（iOS9以后不会Crash） 防护方案 在宿主释放过程中嵌入我们自己的对象，使得宿主释放时顺带将我们的对象一起释放掉，从而获取dealloc的时机点 实现  （1）创建一个NSObject的分类NSObject+AdNotifyEvent。在这个Category中，我们">
 <meta property="og:locale" content="zh-Hans">
-<meta property="og:updated_time" content="2018-07-24T09:35:00.400Z">
+<meta property="og:updated_time" content="2018-07-24T09:35:00.000Z">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Crash问题总结与防护--NSNotification Crash">
 <meta name="twitter:description" content="产生原因 注册观察者后，没有在观察者dealloc时及时注销观察者，极有可能通知中心再发送通知时发送给僵尸对象而发生Crash。（iOS9以后不会Crash） 防护方案 在宿主释放过程中嵌入我们自己的对象，使得宿主释放时顺带将我们的对象一起释放掉，从而获取dealloc的时机点 实现  （1）创建一个NSObject的分类NSObject+AdNotifyEvent。在这个Category中，我们">
@@ -138,7 +138,7 @@
 
 
 
-  <link rel="canonical" href="http://xuaninitial.com/2018/07/23/Crash问题总结与防护-NSNotification-Crash/"/>
+  <link rel="canonical" href="https://xuaninitial.com/2018/07/23/Crash问题总结与防护-NSNotification-Crash/"/>
 
 
 
@@ -281,7 +281,7 @@
   
   
   <div class="post-block">
-    <link itemprop="mainEntityOfPage" href="http://xuaninitial.com/2018/07/23/Crash问题总结与防护-NSNotification-Crash/">
+    <link itemprop="mainEntityOfPage" href="https://xuaninitial.com/2018/07/23/Crash问题总结与防护-NSNotification-Crash/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="name" content="xuanInitial">
@@ -533,7 +533,7 @@
             
               <a href="/archives/">
             
-                <span class="site-state-item-count">29</span>
+                <span class="site-state-item-count">32</span>
                 <span class="site-state-item-name">日志</span>
               </a>
             </div>
@@ -544,7 +544,7 @@
             
             <div class="site-state-item site-state-categories">
               <a href="/categories/index.html">
-                <span class="site-state-item-count">7</span>
+                <span class="site-state-item-count">8</span>
                 <span class="site-state-item-name">分类</span>
               </a>
             </div>
@@ -555,7 +555,7 @@
             
             <div class="site-state-item site-state-tags">
               <a href="/tags/index.html">
-                <span class="site-state-item-count">8</span>
+                <span class="site-state-item-count">15</span>
                 <span class="site-state-item-name">标签</span>
               </a>
             </div>
@@ -662,7 +662,7 @@
         <div class="copyright" >
   
   &copy;  2017 &mdash; 
-  <span itemprop="copyrightYear">2021</span>
+  <span itemprop="copyrightYear">2026</span>
   <span class="with-love">
     <i class="fa fa-heart"></i>
   </span>
@@ -821,7 +821,7 @@
     
       <script type="text/javascript">
         var disqus_config = function () {
-          this.page.url = 'http://xuaninitial.com/2018/07/23/Crash问题总结与防护-NSNotification-Crash/';
+          this.page.url = 'https://xuaninitial.com/2018/07/23/Crash问题总结与防护-NSNotification-Crash/';
           this.page.identifier = '2018/07/23/Crash问题总结与防护-NSNotification-Crash/';
           this.page.title = 'Crash问题总结与防护--NSNotification Crash';
         };
