@@ -2,10 +2,8 @@
 
 
 
-  
 
-
-<html class="theme-next pisces use-motion" lang="zh-Hans">
+<html class="theme-next pisces" lang="zh-Hans">
 <head>
   <meta charset="UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -119,7 +117,7 @@
     sidebar: {"position":"left","display":"post","offset":12,"offset_float":12,"b2t":false,"scrollpercent":false,"onmobile":false},
     fancybox: true,
     tabs: true,
-    motion: {"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn"}},
+    motion: {"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn"}},
     duoshuo: {
       userId: '0',
       author: '博主'
@@ -139,7 +137,7 @@
   <link rel="canonical" href="https://xuaninitial.com/page/2/"/>
 
 
-
+<link rel="stylesheet" href="/css/site.css">
 
 
   <title>初见</title>
@@ -161,8 +159,7 @@
     
   
 
-  <div class="container sidebar-position-left 
-  page-home">
+  <div class="container sidebar-position-left page-home">
     <div class="headband"></div>
 
     <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
@@ -183,7 +180,7 @@
   </div>
 
   <div class="site-nav-toggle">
-    <button>
+    <button type="button" aria-label="切换主导航">
       <span class="btn-bar"></span>
       <span class="btn-bar"></span>
       <span class="btn-bar"></span>
@@ -191,7 +188,7 @@
   </div>
 </div>
 
-<nav class="site-nav">
+<nav class="site-nav" aria-label="主导航">
   
 
   
@@ -201,8 +198,6 @@
         <li class="menu-item menu-item-home">
           <a href="/" rel="section">
             
-              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
-            
             首页
           </a>
         </li>
@@ -210,8 +205,6 @@
         
         <li class="menu-item menu-item-tags">
           <a href="/tags/" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />
             
             标签
           </a>
@@ -221,8 +214,6 @@
         <li class="menu-item menu-item-categories">
           <a href="/categories" rel="section">
             
-              <i class="menu-item-icon fa fa-fw fa-question-circle"></i> <br />
-            
             分类
           </a>
         </li>
@@ -231,8 +222,6 @@
         <li class="menu-item menu-item-archives">
           <a href="/archives/" rel="section">
             
-              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
-            
             归档
           </a>
         </li>
@@ -240,8 +229,6 @@
         
         <li class="menu-item menu-item-about">
           <a href="/about/" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-user"></i> <br />
             
             关于
           </a>
@@ -265,12 +252,15 @@
         <div class="content-wrap">
           <div id="content" class="content">
             
-  <section id="posts" class="posts-expand">
+  <h1 id="posts-heading" class="posts-heading">文章</h1>
+  <section id="posts" class="posts-expand" aria-labelledby="posts-heading">
     
       
+        
 
   
 
+  
   
   
   
@@ -297,9 +287,9 @@
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2019/02/26/flutter-upgrade-报错424/" itemprop="url">flutter upgrade  报错424</a></h1>
+                <a class="post-title-link" href="/2019/02/26/flutter-upgrade-报错424/" itemprop="url">flutter upgrade  报错424</a></h2>
         
 
         <div class="post-meta">
@@ -427,14 +417,18 @@ and include the logs in
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -461,9 +455,9 @@ and include the logs in
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2019/01/17/2018年终总结/" itemprop="url">2018年终总结</a></h1>
+                <a class="post-title-link" href="/2019/01/17/2018年终总结/" itemprop="url">2018年终总结</a></h2>
         
 
         <div class="post-meta">
@@ -568,14 +562,18 @@ and include the logs in
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -602,9 +600,9 @@ and include the logs in
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2018/10/19/error-Multiple-commands-produce及解决方法/" itemprop="url">error: Multiple commands produce及解决方法</a></h1>
+                <a class="post-title-link" href="/2018/10/19/error-Multiple-commands-produce及解决方法/" itemprop="url">error: Multiple commands produce及解决方法</a></h2>
         
 
         <div class="post-meta">
@@ -729,14 +727,18 @@ and include the logs in
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -763,9 +765,9 @@ and include the logs in
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2018/08/25/Container类型crash防护（Container）/" itemprop="url"> Container类型crash防护（Container）</a></h1>
+                <a class="post-title-link" href="/2018/08/25/Container类型crash防护（Container）/" itemprop="url"> Container类型crash防护（Container）</a></h2>
         
 
         <div class="post-meta">
@@ -889,14 +891,18 @@ Container 类型的crash 指的是容器类的crash，常见的有NSArray／NSMu
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -923,9 +929,9 @@ Container 类型的crash 指的是容器类的crash，常见的有NSArray／NSMu
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2018/07/23/Crash问题总结与防护-Key-Value-Observing-KVO-Crash/" itemprop="url">Crash问题总结与防护--Key-Value-Observing(KVO)Crash</a></h1>
+                <a class="post-title-link" href="/2018/07/23/Crash问题总结与防护-Key-Value-Observing-KVO-Crash/" itemprop="url">Crash问题总结与防护--Key-Value-Observing(KVO)Crash</a></h2>
         
 
         <div class="post-meta">
@@ -1051,14 +1057,18 @@ KVO作用：利用KVO，很容易实现视图组件和数据模型的分离。�
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -1085,9 +1095,9 @@ KVO作用：利用KVO，很容易实现视图组件和数据模型的分离。�
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2018/07/23/Crash问题总结与防护-NSNotification-Crash/" itemprop="url">Crash问题总结与防护--NSNotification Crash</a></h1>
+                <a class="post-title-link" href="/2018/07/23/Crash问题总结与防护-NSNotification-Crash/" itemprop="url">Crash问题总结与防护--NSNotification Crash</a></h2>
         
 
         <div class="post-meta">
@@ -1216,14 +1226,18 @@ KVO作用：利用KVO，很容易实现视图组件和数据模型的分离。�
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -1250,9 +1264,9 @@ KVO作用：利用KVO，很容易实现视图组件和数据模型的分离。�
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2018/07/23/Crash问题总结与防护-unrecognized-selector-crash/" itemprop="url">Crash问题总结与防护--unrecognized selector crash</a></h1>
+                <a class="post-title-link" href="/2018/07/23/Crash问题总结与防护-unrecognized-selector-crash/" itemprop="url">Crash问题总结与防护--unrecognized selector crash</a></h2>
         
 
         <div class="post-meta">
@@ -1383,14 +1397,18 @@ eg:UIButton 添加了点击事件没有实现
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -1417,9 +1435,9 @@ eg:UIButton 添加了点击事件没有实现
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2018/05/03/NSURLSession请求-加gb2312编码/" itemprop="url">NSURLSession请求  加gb2312编码</a></h1>
+                <a class="post-title-link" href="/2018/05/03/NSURLSession请求-加gb2312编码/" itemprop="url">NSURLSession请求  加gb2312编码</a></h2>
         
 
         <div class="post-meta">
@@ -1526,14 +1544,18 @@ eg:UIButton 添加了点击事件没有实现
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -1560,9 +1582,9 @@ eg:UIButton 添加了点击事件没有实现
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2018/01/18/配置Hikari中文文档/" itemprop="url">配置Hikari中文文档</a></h1>
+                <a class="post-title-link" href="/2018/01/18/配置Hikari中文文档/" itemprop="url">配置Hikari中文文档</a></h2>
         
 
         <div class="post-meta">
@@ -1669,14 +1691,18 @@ Homebrew
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -1703,9 +1729,9 @@ Homebrew
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2018/01/08/使用itms-services-协议来安装App/" itemprop="url">使用itms-services 协议来安装App</a></h1>
+                <a class="post-title-link" href="/2018/01/08/使用itms-services-协议来安装App/" itemprop="url">使用itms-services 协议来安装App</a></h2>
         
 
         <div class="post-meta">
@@ -1809,9 +1835,11 @@ Homebrew
   
   
   
+  
   </article>
 
 
+      
     
   </section>
 
@@ -1934,44 +1962,6 @@ Homebrew
 
         
         
-          <div class="links-of-blogroll motion-element links-of-blogroll-inline">
-            <div class="links-of-blogroll-title">
-              <i class="fa  fa-fw fa-globe"></i>
-              Links
-            </div>
-            <ul class="links-of-blogroll-list">
-              
-                <li class="links-of-blogroll-item">
-                  <a href="http://mayuyu.io/" title="Zhang" target="_blank">Zhang</a>
-                </li>
-              
-                <li class="links-of-blogroll-item">
-                  <a href="http://www.alonemonkey.com/" title="Alonemonkey" target="_blank">Alonemonkey</a>
-                </li>
-              
-                <li class="links-of-blogroll-item">
-                  <a href="http://www.desgard.com/" title="GUA" target="_blank">GUA</a>
-                </li>
-              
-                <li class="links-of-blogroll-item">
-                  <a href="http://satanwoo.github.io/" title="五子棋" target="_blank">五子棋</a>
-                </li>
-              
-                <li class="links-of-blogroll-item">
-                  <a href="https://halfrost.com/" title="冰霜" target="_blank">冰霜</a>
-                </li>
-              
-                <li class="links-of-blogroll-item">
-                  <a href="https://everettjf.github.io/" title="everettjf" target="_blank">everettjf</a>
-                </li>
-              
-                <li class="links-of-blogroll-item">
-                  <a href="http://yulingtianxia.com/" title="玉令天下" target="_blank">玉令天下</a>
-                </li>
-              
-            </ul>
-          </div>
-        
 
         
 
@@ -2080,8 +2070,6 @@ Homebrew
 
 
 
-  
-
 
 
   
@@ -2101,9 +2089,6 @@ Homebrew
 
   
   <script type="text/javascript" src="/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
-
-  
-  <script type="text/javascript" src="/lib/canvas-ribbon/canvas-ribbon.js"></script>
 
 
   

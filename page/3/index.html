@@ -2,10 +2,8 @@
 
 
 
-  
 
-
-<html class="theme-next pisces use-motion" lang="zh-Hans">
+<html class="theme-next pisces" lang="zh-Hans">
 <head>
   <meta charset="UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -119,7 +117,7 @@
     sidebar: {"position":"left","display":"post","offset":12,"offset_float":12,"b2t":false,"scrollpercent":false,"onmobile":false},
     fancybox: true,
     tabs: true,
-    motion: {"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn"}},
+    motion: {"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn"}},
     duoshuo: {
       userId: '0',
       author: '博主'
@@ -139,7 +137,7 @@
   <link rel="canonical" href="https://xuaninitial.com/page/3/"/>
 
 
-
+<link rel="stylesheet" href="/css/site.css">
 
 
   <title>初见</title>
@@ -161,8 +159,7 @@
     
   
 
-  <div class="container sidebar-position-left 
-  page-home">
+  <div class="container sidebar-position-left page-home">
     <div class="headband"></div>
 
     <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
@@ -183,7 +180,7 @@
   </div>
 
   <div class="site-nav-toggle">
-    <button>
+    <button type="button" aria-label="切换主导航">
       <span class="btn-bar"></span>
       <span class="btn-bar"></span>
       <span class="btn-bar"></span>
@@ -191,7 +188,7 @@
   </div>
 </div>
 
-<nav class="site-nav">
+<nav class="site-nav" aria-label="主导航">
   
 
   
@@ -201,8 +198,6 @@
         <li class="menu-item menu-item-home">
           <a href="/" rel="section">
             
-              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
-            
             首页
           </a>
         </li>
@@ -210,8 +205,6 @@
         
         <li class="menu-item menu-item-tags">
           <a href="/tags/" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />
             
             标签
           </a>
@@ -221,8 +214,6 @@
         <li class="menu-item menu-item-categories">
           <a href="/categories" rel="section">
             
-              <i class="menu-item-icon fa fa-fw fa-question-circle"></i> <br />
-            
             分类
           </a>
         </li>
@@ -231,8 +222,6 @@
         <li class="menu-item menu-item-archives">
           <a href="/archives/" rel="section">
             
-              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
-            
             归档
           </a>
         </li>
@@ -240,8 +229,6 @@
         
         <li class="menu-item menu-item-about">
           <a href="/about/" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-user"></i> <br />
             
             关于
           </a>
@@ -265,12 +252,15 @@
         <div class="content-wrap">
           <div id="content" class="content">
             
-  <section id="posts" class="posts-expand">
+  <h1 id="posts-heading" class="posts-heading">文章</h1>
+  <section id="posts" class="posts-expand" aria-labelledby="posts-heading">
     
       
+        
 
   
 
+  
   
   
   
@@ -297,9 +287,9 @@
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2017/12/31/2017年终总结/" itemprop="url">2017年终总结</a></h1>
+                <a class="post-title-link" href="/2017/12/31/2017年终总结/" itemprop="url">2017年终总结</a></h2>
         
 
         <div class="post-meta">
@@ -405,14 +395,18 @@
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -439,9 +433,9 @@
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2017/11/24/逆向学习笔记-1/" itemprop="url">逆向学习笔记_1</a></h1>
+                <a class="post-title-link" href="/2017/11/24/逆向学习笔记-1/" itemprop="url">逆向学习笔记_1</a></h2>
         
 
         <div class="post-meta">
@@ -545,14 +539,18 @@
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -579,9 +577,9 @@
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2017/11/24/UITableView卡顿问题处理/" itemprop="url">UITableView卡顿问题处理</a></h1>
+                <a class="post-title-link" href="/2017/11/24/UITableView卡顿问题处理/" itemprop="url">UITableView卡顿问题处理</a></h2>
         
 
         <div class="post-meta">
@@ -686,14 +684,18 @@ eg:重新计算高度
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -720,9 +722,9 @@ eg:重新计算高度
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2017/11/24/NSInteger32位64位问题/" itemprop="url">NSInteger32位64位问题</a></h1>
+                <a class="post-title-link" href="/2017/11/24/NSInteger32位64位问题/" itemprop="url">NSInteger32位64位问题</a></h2>
         
 
         <div class="post-meta">
@@ -830,14 +832,18 @@ eg:重新计算高度
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -864,9 +870,9 @@ eg:重新计算高度
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2017/11/24/Homebrew/" itemprop="url">Homebrew</a></h1>
+                <a class="post-title-link" href="/2017/11/24/Homebrew/" itemprop="url">Homebrew</a></h2>
         
 
         <div class="post-meta">
@@ -970,14 +976,18 @@ brew  cleanup
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -1004,9 +1014,9 @@ brew  cleanup
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2017/11/15/iTerm2配色/" itemprop="url">iTerm2配色</a></h1>
+                <a class="post-title-link" href="/2017/11/15/iTerm2配色/" itemprop="url">iTerm2配色</a></h2>
         
 
         <div class="post-meta">
@@ -1113,14 +1123,18 @@ brew  cleanup
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -1147,9 +1161,9 @@ brew  cleanup
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2017/09/25/Permission-denied-publickey/" itemprop="url">Permission denied (publickey)</a></h1>
+                <a class="post-title-link" href="/2017/09/25/Permission-denied-publickey/" itemprop="url">Permission denied (publickey)</a></h2>
         
 
         <div class="post-meta">
@@ -1259,14 +1273,18 @@ brew  cleanup
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -1293,9 +1311,9 @@ brew  cleanup
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2017/09/25/Charles抓HTTPS包/" itemprop="url">Charles抓HTTPS包</a></h1>
+                <a class="post-title-link" href="/2017/09/25/Charles抓HTTPS包/" itemprop="url">Charles抓HTTPS包</a></h2>
         
 
         <div class="post-meta">
@@ -1405,14 +1423,18 @@ brew  cleanup
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -1439,9 +1461,9 @@ brew  cleanup
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2017/09/21/iOS11适配问题总结/" itemprop="url">iOS11适配问题总结</a></h1>
+                <a class="post-title-link" href="/2017/09/21/iOS11适配问题总结/" itemprop="url">iOS11适配问题总结</a></h2>
         
 
         <div class="post-meta">
@@ -1542,14 +1564,18 @@ brew  cleanup
   
   
   
+  
   </article>
 
 
+      
     
       
+        
 
   
 
+  
   
   
   
@@ -1576,9 +1602,9 @@ brew  cleanup
 
         
         
-          <h1 class="post-title" itemprop="name headline">
+          <h2 class="post-title" itemprop="name headline">
                 
-                <a class="post-title-link" href="/2017/09/19/hello-world/" itemprop="url">Hello World</a></h1>
+                <a class="post-title-link" href="/2017/09/19/hello-world/" itemprop="url">Hello World</a></h2>
         
 
         <div class="post-meta">
@@ -1682,9 +1708,11 @@ Run server1$ hexo se
   
   
   
+  
   </article>
 
 
+      
     
   </section>
 
@@ -1807,44 +1835,6 @@ Run server1$ hexo se
 
         
         
-          <div class="links-of-blogroll motion-element links-of-blogroll-inline">
-            <div class="links-of-blogroll-title">
-              <i class="fa  fa-fw fa-globe"></i>
-              Links
-            </div>
-            <ul class="links-of-blogroll-list">
-              
-                <li class="links-of-blogroll-item">
-                  <a href="http://mayuyu.io/" title="Zhang" target="_blank">Zhang</a>
-                </li>
-              
-                <li class="links-of-blogroll-item">
-                  <a href="http://www.alonemonkey.com/" title="Alonemonkey" target="_blank">Alonemonkey</a>
-                </li>
-              
-                <li class="links-of-blogroll-item">
-                  <a href="http://www.desgard.com/" title="GUA" target="_blank">GUA</a>
-                </li>
-              
-                <li class="links-of-blogroll-item">
-                  <a href="http://satanwoo.github.io/" title="五子棋" target="_blank">五子棋</a>
-                </li>
-              
-                <li class="links-of-blogroll-item">
-                  <a href="https://halfrost.com/" title="冰霜" target="_blank">冰霜</a>
-                </li>
-              
-                <li class="links-of-blogroll-item">
-                  <a href="https://everettjf.github.io/" title="everettjf" target="_blank">everettjf</a>
-                </li>
-              
-                <li class="links-of-blogroll-item">
-                  <a href="http://yulingtianxia.com/" title="玉令天下" target="_blank">玉令天下</a>
-                </li>
-              
-            </ul>
-          </div>
-        
 
         
 
@@ -1953,8 +1943,6 @@ Run server1$ hexo se
 
 
 
-  
-
 
 
   
@@ -1974,9 +1962,6 @@ Run server1$ hexo se
 
   
   <script type="text/javascript" src="/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
-
-  
-  <script type="text/javascript" src="/lib/canvas-ribbon/canvas-ribbon.js"></script>
 
 
   
